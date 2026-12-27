@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="version" content="7.1">
 <meta name="theme-color" content="#020c20">
 <meta name="description" content="跟随光点，从鲸歌到星河。MutiW 科学新视界向每一个好奇的孩子永久免费开放。">
 <title>MutiW · 科学新视界</title>
@@ -632,18 +633,13 @@ header #focusSky .ico{width:1.19em;height:1.19em}
 #home footer strong{font-weight:480;color:#eaf7ff;display:flex;align-items:center}
 #home footer strong:before{content:"";height:1em;width:1px;background:#b8d6ff73;margin:0 1em}
 #home .horizon-tools{right:max(4.9vw,var(--safeRight));gap:1.85em;left:auto}
-.hint-line,.tilt-bar,.counter-track{display:flex;align-items:center;gap:.64em}
+.hint-line,.counter-track{display:flex;align-items:center;gap:.64em}
 .counter-track{font:500 1.02em/1 Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.12em;color:#a6bdd6}
 .counter-track b{color:var(--accent)}
 .counter-track .scene-line{display:block;height:2px;width:4vw;min-width:30px}
 .mouse-mark{height:1.6em;width:1.05em}
 #gesture{margin-left:.3em}
-.swipe-mark,.tilt-bar{display:none}
-.tilt-bar{gap:5px}
-#tilt,#zero{pointer-events:auto;min-height:42px;gap:.45em;padding:0 1em;border:1px solid #c9e3ff50;background:#0b1c38a8;border-radius:30px;backdrop-filter:blur(12px);font-size:14px;color:#f1f8ff}
-#zero{width:42px;padding:0}
-#tilt[aria-pressed=true],#zero{border-color:var(--accent);color:var(--accent)}
-#tilt.pending{opacity:.78}
+.swipe-mark{display:none}
 #toast{white-space:normal;text-align:center;min-width:min(84vw,250px);width:max-content;max-width:90%;bottom:calc(11% + var(--safeBase));box-shadow:0 7px 26px #0006}
 #stage:after{background:linear-gradient(90deg,#010a1955 3%,#010b1d47 34%,transparent 58%),linear-gradient(0deg,#000617eb 0%,#01081c85 9%,transparent 18%,transparent 83%,#0106175c 100%)}
 @media(max-width:1100px){
@@ -655,7 +651,7 @@ header #focusSky .ico{width:1.19em;height:1.19em}
  #gesture{display:none}
 }
 @media(any-pointer:coarse),(hover:none),(max-width:760px),(max-aspect-ratio:4/5){
- .tilt-bar,.swipe-mark,.swiper{display:flex}
+ .swipe-mark,.swiper{display:flex}
  .roller,.mouse-mark,#gesture{display:none}
  .hint-line{gap:.28em}
  .hint-line svg{color:var(--accent)}
@@ -708,7 +704,6 @@ header #focusSky .ico{width:1.19em;height:1.19em}
  #home .pocket button{gap:.27em;min-height:51px}
  #home footer{gap:1px;font-size:12px;line-height:1.4}
  #home .horizon-tools{font-size:13px}
- #tilt{font-size:13px;min-height:40px}
 }
 @media(max-height:555px) and (orientation:portrait){
  body:not(.browsing){--header:calc(var(--safeTop) + 46px)}
@@ -737,7 +732,6 @@ header #focusSky .ico{width:1.19em;height:1.19em}
  #home footer{left:var(--marginX);right:auto;flex-direction:column;align-items:start;justify-content:center;gap:0}
  #home footer strong:before,#home footer strong:after{display:none}
  #home .horizon-tools{left:auto;right:max(3vw,var(--safeRight));gap:14px;justify-content:end}
- #tilt,#zero{min-height:38px;font-size:13px}
  #home #suggestions{top:auto;bottom:calc(100% + 7px);max-height:43dvh}
 }
 @media(max-height:520px) and (orientation:landscape) and (max-width:620px){
@@ -757,19 +751,11 @@ header #focusSky .ico{width:1.19em;height:1.19em}
 .panorama header{pointer-events:none}
 .panorama .brand,.panorama header nav,.panorama .actions [data-go],.panorama #home .intro,.panorama #home .discovery,.panorama #home footer,.panorama .hint-line,.panorama .counter-track{visibility:hidden;pointer-events:none}
 .panorama #home .intro *,.panorama #home .discovery *{pointer-events:none!important}
-.panorama header :is(#focusSky,#motion),.panorama #home :is(#zero,#tilt){pointer-events:auto}
+.panorama header :is(#focusSky,#motion){pointer-events:auto}
 .panorama #home .horizon-tools{bottom:max(3%,var(--safeBase));top:auto}
 .panorama #stage:after{background:linear-gradient(transparent 85%,#00061848)}
 
 .wide-lab{display:none}
-.swiper{position:relative}
-.swiper span:nth-child(2){position:absolute;inset:0;opacity:0}
-body:not(.paused) .swiper span{animation:swipeHint 10s linear infinite}
-body:not(.paused) .swiper span:nth-child(2){animation-delay:-5s}
-@keyframes swipeHint{0%,43%,100%{opacity:1;transform:translateY(0)}49%{opacity:0;transform:translateY(-3px)}50%,94%{opacity:0;transform:translateY(3px)}}
-@media (prefers-reduced-motion:reduce){
- body:not(.paused) .swiper span{animation:none}
-}
 @media(max-height:520px) and (orientation:landscape){
  body:not(.browsing) header .wide-lab{display:flex;color:var(--accent)}
  body:not(.browsing) header nav{gap:clamp(7px,1.95vw,28px)}
@@ -815,6 +801,239 @@ body:not(.paused) .swiper span:nth-child(2){animation-delay:-5s}
 @media(max-height:520px) and (orientation:landscape){
  .brand .wordmark{width:68px}
  .storage-note{font-size:12px;padding:7px 12px}
+}
+
+/* v7.1 | Swipe on the artwork. No device permission prompt. */
+@media (max-width:760px),(max-aspect-ratio:4/5),(any-pointer:coarse) and (max-width:1050px){
+ body:not(.browsing){--copyH:clamp(21px,3.2dvh,31px)}
+ #home footer{display:flex;flex-direction:row;align-items:center;gap:0;white-space:nowrap;font-size:clamp(11px,3.19vw,14px);line-height:1.35;letter-spacing:.025em}
+ #home footer strong{letter-spacing:inherit}
+ #home footer strong:before{display:block;content:"";width:1px;height:.88em;margin:0 .86em;background:#9ab3d684}
+ #home footer strong:after{display:none}
+ #home .hint-line{gap:.52em;font-weight:400;letter-spacing:.055em}
+ #home .swipe-mark{width:1.52em;height:1.52em}
+}
+@media (max-height:520px) and (orientation:landscape){
+ #home footer{font-size:clamp(10px,1.8vw,13px);flex-direction:row;align-items:center}
+ #home .horizon-tools .counter-track{display:none}
+}
+#layout:focus{outline:none}
+#tree .small-nodes{display:none}
+body[data-section=book] #list .desc{display:none}
+@media (min-width:761px) and (min-aspect-ratio:4/5) and (min-height:521px){
+ body[data-section=book] .bookline{padding-block:clamp(5px,calc(4.6dvh - 23px),19px)}
+ body[data-section=book] #list .linkrow:not(.bookline){padding-block:8px}
+ body[data-section=book] .tools-label{padding-top:10px}
+ body[data-section=book] .booknote{min-height:48px}
+}
+ .sheet .pager{display:flex;justify-content:space-between;align-items:center;gap:10px;flex:none;border-top:1px solid var(--line);background:#081a32;padding:0 var(--rim)}
+ .sheet .pager button{min-height:42px;font-size:14px;color:var(--edge);gap:.25em}
+ .sheet .pager button:disabled{color:#94acca}
+ .sheet .page-select{position:relative;display:flex;align-items:center;justify-content:center;min-width:76px;font:500 14px/1.2 Arial,sans-serif;color:#d2e1fb;min-height:40px}
+ .sheet .page-select:after{content:'';width:5px;height:5px;transform:rotate(45deg);border-bottom:1.5px solid var(--edge);border-right:1.5px solid var(--edge);margin:-3px 0 0 9px}
+.sheet .pager .page-select select{position:absolute;inset:0;opacity:0;z-index:1;width:100%;height:100%;font-size:16px}
+/* The three library views share a compact header. */
+@media (max-width:760px),(max-aspect-ratio:4/5),(max-height:520px) and (orientation:landscape){
+ .browsing{--rim:clamp(12px,4.45vw,26px);--headrow:clamp(48px,7.6dvh,64px);--navrow:clamp(41px,6.3dvh,54px);--header:calc(var(--safeTop) + var(--headrow) + var(--navrow));--ui:clamp(13px,3.64vw,16px)}
+ .browsing header{padding:var(--safeTop) var(--rim) var(--navrow);display:flex;align-items:center;justify-content:space-between;gap:clamp(9px,3.9vw,28px)}
+ .browsing header .brand{gap:5px;min-height:40px;flex:none}
+ .browsing .brand img{display:block;width:clamp(28px,8.6vw,42px)}
+ .browsing .brand .wordmark{width:clamp(58px,17vw,86px)}
+ .browsing header nav{display:flex;position:absolute;inset:auto var(--rim) 0;height:var(--navrow);font-size:clamp(14px,3.9vw,18px);gap:0;justify-content:space-between;align-items:stretch}
+ .browsing header nav button{min-height:0;padding-inline:3px;color:#a0b4ce;font-size:inherit;letter-spacing:.04em}
+ .browsing header nav button[aria-current]{color:#f8fcff}
+ .browsing header nav button:after{left:12%;right:12%;bottom:0;height:3px;z-index:2;box-shadow:0 0 13px rgba(var(--tone),.48)}
+ .browsing header .actions span{display:none}
+ .browsing header .actions{margin-right:-7px}
+ .browsing header .actions button{min-width:38px;min-height:40px}
+ .browsing header .actions button:after{display:none}
+ .browsing #savedCount{display:grid;right:0;top:0}
+ .browsing header #innerSearch{width:auto;min-width:0;flex:1;max-width:390px;margin-left:auto;gap:0;border-color:#badfff27;background:#0c2038aa;padding:0 0 0 12px;height:36px;border-radius:11px}
+ .browsing header #innerSearch:focus-within{border-color:var(--edge)}
+ .browsing #innerSearch>i{display:none}
+ .browsing #innerSearch input{font-size:16px;min-width:0}
+ .browsing #innerSearch input::placeholder{font-size:13px;letter-spacing:.04em;color:#a8c0dd}
+ .browsing #innerSearch button.primary{background:none;box-shadow:none;color:#c2d8ec;border:none;width:38px;padding:0;min-height:36px}
+ .browsing #innerSearch button .ico{width:18px;height:18px}
+ .browsing .exp-head{display:none}
+ .browsing #explorer{inset:var(--header) 0 var(--safeBase);--space:var(--rim)}
+ .browsing #layout{margin-bottom:0;border-radius:0;border:0;border-top:1px solid var(--line)}
+ .browsing #layout.sheet{display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(172deg,#0c203a,#061327 62%,#040f21);--unit-h:clamp(36px,5.55dvh,44px)}
+ #layout.sheet #tree{width:100%;border:0;overflow:visible;flex:none;padding:clamp(8px,1.55dvh,15px) var(--rim);background:#07152a94}
+ .sheet #content{display:flex;flex-direction:column;min-height:0;min-width:0;flex:1;width:100%;overflow:hidden}
+ .sheet #tree .side-title,.sheet .num,.sheet .sync,.sheet #list .desc,.sheet #list .meta,.sheet #list .extra,.sheet #list .cta .ico,.sheet .toolbar h3{display:none}
+ .sheet #tree .tabs,.sheet #tree .nodes{display:grid;grid-auto-flow:row;gap:6px;overflow:visible;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .sheet #tree .side-item,.sheet #tree .node{padding:0 .1em;justify-content:center;align-items:center;flex:none;width:100%;min-width:0;text-align:center;margin:0;font-size:var(--ui);border:1px solid #acd2ff26;background:#9ac9ff08;gap:6px;color:#c8dbf1;font-weight:500;border-radius:10px;line-height:1.2;min-height:var(--unit-h);white-space:normal}
+ .sheet #tree .active:is(.side-item,.node){color:var(--accent);border-color:rgba(var(--tone),.6);background:linear-gradient(110deg,rgba(var(--tone),.22),rgba(var(--tone),.105));font-weight:680}
+ .sheet #tree .side-item .ico{width:1.34em;height:1.34em;stroke-width:1.65}
+ .sheet .select{min-width:0;height:100%;margin:0}
+ .sheet .select:after{height:5px;width:5px;right:11px}
+ .sheet .select select{padding:0 21px 0 9px;display:block;font-size:var(--ui);height:100%;min-width:0;background:#11243d;border-color:#aacfff36;border-radius:10px;line-height:1.3}
+ .sheet .select select:focus-visible{outline-offset:1px}
+ /* One row for the edition, grade and term. Native pickers keep full option names. */
+ [data-section=book] #layout.sheet #tree{display:grid;grid-template-columns:minmax(0,1fr) 33%;column-gap:7px;row-gap:9px;padding-bottom:11px}
+ .sheet #tree .selects{display:grid;grid-template-columns:minmax(0,1.39fr) minmax(0,1fr);gap:7px;min-width:0;overflow:visible}
+ .sheet #tree .selects label{display:block;font-size:0;padding:0;margin:0;height:var(--unit-h)}
+ .sheet #tree .selects .select{margin:0}
+ .sheet .ed-picker,.sheet .unit-name{display:flex;position:relative;align-items:center;min-width:0;height:100%;background:#11243d;border:1px solid #aacfff36;border-radius:10px;font-size:var(--ui);padding:0 20px 0 10px;color:#f0f7ff;line-height:1.25;white-space:nowrap}
+ .sheet .ed-picker .select,.sheet .unit-name .select{position:absolute;inset:0;height:auto}
+ .sheet .ed-picker select,.sheet .unit-name select,.sheet .page-select select{position:absolute;inset:0;opacity:0;z-index:1;width:100%;height:100%;font-size:16px}
+ .sheet :is(.ed-picker,.unit-name,.page-select):focus-within{outline:2px solid var(--accent)}
+ .sheet .sem{display:flex;gap:1px;margin:0;padding:2px;border:1px solid #abcffa29;height:var(--unit-h);border-radius:11px;background:#030e20}
+ .sheet .sem button{font-size:var(--ui);line-height:1.2;min-height:0;min-width:0}
+ .sheet .sem button.active{color:#03142a;background:var(--accent);font-weight:700}
+ [data-section=book] .sheet #tree .tabs,.sheet .unit-picker{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-section=book] .sheet #tree .side-item{min-height:calc(var(--unit-h) + 7px);padding:5px;gap:.52em;flex-wrap:wrap;align-content:center}
+ .sheet .side-item small{font-size:.82em;font-weight:450;color:inherit;opacity:.8;white-space:nowrap}
+ .sheet .unit-picker{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:5px;align-items:stretch}
+ .sheet .unit-picker button{border:1px solid #add2ff24;border-radius:10px;color:var(--edge);min-height:var(--unit-h)}
+ .sheet button:disabled{color:#8096af;opacity:.42;cursor:default}
+ .sheet .unit-name{height:auto;white-space:normal;justify-content:center;text-align:center;line-height:1.35;min-height:calc(var(--unit-h) + 4px);padding:6px 25px 6px 12px;font-size:var(--ui);font-weight:600;color:var(--accent);background:rgba(var(--tone),.13);border-color:rgba(var(--tone),.33)}
+ .sheet .booknote{order:3;display:flex;align-items:center;justify-content:space-between;background:none;font-size:clamp(11px,3.14vw,14px);padding:6px var(--rim);gap:0 7px;min-height:40px;flex:none;border-bottom:none;border-top:1px solid var(--line)}
+ .sheet .booknote a{margin-left:9px;line-height:2}
+ /* All four domains and all six activity types stay in view. */
+ [data-section=topic] .sheet #tree .tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ [data-section=topic] .sheet #tree .tabs button{flex-direction:column;min-height:clamp(51px,8.2dvh,66px);gap:5px;white-space:nowrap;font-size:clamp(12px,3.28vw,16px);background:transparent;border-color:transparent}
+ [data-section=topic] .sheet #tree .tabs button.active{color:var(--accent);background:rgba(var(--tone),.13);border-color:rgba(var(--tone),.38)}
+ [data-section=topic] .sheet #tree .tabs .ico{width:1.65em;height:1.65em;color:inherit}
+ .sheet #tree .nodes{margin-top:8px;gap:5px}
+ .sheet #tree .node{font-size:clamp(12px,3.47vw,15px);min-height:clamp(30px,4.63dvh,40px);border-radius:8px;white-space:nowrap}
+ .sheet #tree .nodes.seven{grid-template-columns:repeat(12,1fr)}
+ .sheet .seven .node{grid-column:span 3}
+ .sheet .seven .node:nth-child(n+5){grid-column:span 4}
+ [data-section=form] .sheet #tree .side-item{min-height:calc(var(--unit-h) + 6px);gap:.45em}
+ .sheet .toolbar{min-height:0;padding:3px var(--rim);border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:4px;background:#05142880;flex:none;display:flex;flex-wrap:nowrap}
+ .sheet .toolbar>.row.filters{width:auto;display:flex;gap:10px;flex:0 1 auto;min-width:0}
+ .sheet .toolbar>.row .counter{display:block;color:#a5bad5;font-size:clamp(12px,3.2vw,14px)}
+ .sheet .toolbar .filters .select{flex:0 1 auto;min-width:0;width:auto;height:34px}
+ .sheet .toolbar .filters select{background:transparent;border:0;padding:0 19px 0 3px;color:#ebf5ff;font-size:clamp(12px,3.38vw,15px);text-align:right;direction:ltr}
+ .sheet .toolbar .filters .select:after{right:4px;border-color:var(--edge)}
+ .sheet #list{display:flex;flex:1;flex-direction:column;overflow-x:hidden;overflow-y:auto;padding-inline:var(--rim);scroll-behavior:auto;min-height:0}
+ .sheet #list .linkrow{width:100%;flex:none;min-height:calc(var(--minrow,42px) + var(--extra-y,0px));border-bottom:1px solid #b7daff1c;display:flex;align-items:center;padding:0;gap:clamp(4px,1.6vw,10px)}
+ .sheet #list .body{padding:2px 0;align-self:stretch;justify-content:center;min-height:39px}
+ .sheet #list .title{font-size:clamp(15px,4.1vw,18px);line-height:1.32;letter-spacing:.012em;word-break:normal;overflow-wrap:anywhere;font-weight:580}
+ .sheet #list .code{min-width:2.42em;flex:none;font-size:clamp(12px,3.3vw,15px);color:#9eb8d6;font-variant-numeric:tabular-nums;white-space:nowrap}
+ [data-section=book] .sheet #list .code{min-width:3.18em}
+ .sheet #list .cta{display:inline-flex;flex:none;background:rgba(var(--tone),.065);border:1px solid rgba(var(--tone),.31);border-radius:9px;padding:0 10px;height:32px;min-width:49px;font-size:clamp(13px,3.43vw,15px);color:var(--accent);font-weight:500}
+ .sheet #list .flag{margin-inline:-2px;height:40px;width:36px;flex:none;color:#a8c1da}
+ .sheet #list .flag .ico{height:18px;width:18px}
+ .sheet #list .flag.picked{color:var(--accent)}
+ .sheet #list .no-match{white-space:nowrap;font-size:13px;flex:none}
+ .sheet #list .empty-state{padding-top:min(5vh,30px);gap:10px}
+
+}
+@media (max-width:359px){
+ .sheet #tree .side-item,.sheet .ed-picker,.sheet .selects .select select{font-size:12px}
+ .sheet #tree .selects{gap:4px}
+ .sheet #tree .selects .ed-picker,.sheet #tree .selects select{padding-left:6px;padding-right:16px}
+ .sheet .select:after{right:7px}
+ .sheet #list .flag{width:32px}
+ .sheet #list .cta{min-width:43px;padding-inline:6px}
+}
+@media (max-height:675px) and (orientation:portrait){
+ .sheet{--minrow:41px}
+ .sheet #tree .nodes{margin-top:6px}
+ #layout.sheet #tree{padding-block:7px}
+ .sheet .toolbar{padding-block:1px}
+}
+@media (max-height:520px) and (orientation:landscape){
+ .browsing{--header:calc(var(--safeTop) + 47px);--rim:max(2vw,var(--safeLeft),var(--safeRight),10px);--ui:13px}
+ .browsing header{padding:var(--safeTop) var(--rim) 0;gap:10px}
+ .browsing header nav{position:static;height:43px;gap:clamp(8px,1.62vw,20px);font-size:13px}
+ .browsing header #innerSearch{max-width:240px;padding-left:7px;height:32px}
+ .browsing header .brand .wordmark{width:62px}
+ .browsing header .brand img{width:29px}
+ .browsing #layout.sheet{--unit-h:34px;--minrow:39px}
+ #layout.sheet #tree{padding-block:5px}
+ .sheet #list .flag,.sheet #list .body{height:auto;min-height:37px}
+ [data-section=book] #layout.sheet #tree{grid-template-columns:30% 17% 1fr;gap:6px;padding-block:6px;align-items:center}
+ [data-section=book] .sheet #tree .tabs,.sheet .unit-picker{grid-column:auto}
+ [data-section=book] .sheet #tree .tabs button.side-item{min-height:36px;padding:2px}
+ [data-section=book] .sheet #tree .tabs small{display:none}
+ [data-section=topic] #layout.sheet #tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,20%);gap:6px}
+ [data-section=topic] .sheet #tree .nodes{display:none}
+ [data-section=topic] .sheet #tree .small-nodes{display:block}
+ [data-section=topic] .sheet #tree .tabs button{flex-direction:row;min-height:37px;font-size:12px}
+ [data-section=form] .sheet #tree .tabs{grid-template-columns:repeat(6,minmax(0,1fr))}
+ [data-section=form] .sheet #tree .tabs .side-item{min-height:36px}
+ .sheet .toolbar{padding-block:0}
+ .sheet .booknote{min-height:32px;padding-block:1px}
+ .sheet .pager button,.sheet .page-select{min-height:36px}
+ .sheet #list .title{font-size:15px}
+ .sheet #list .code{font-size:13px}
+ .sheet #list .cta{height:29px;font-size:13px}
+}
+@media (max-height:520px) and (orientation:landscape) and (max-width:710px){
+ .browsing header .brand img,.sheet #tree .tabs button .ico{display:none}
+ .browsing header nav{gap:6px;font-size:12px}
+ .browsing header .brand .wordmark{width:55px}
+ .browsing header #innerSearch{max-width:145px}
+ .sheet .selects .select select,.sheet .ed-picker{font-size:12px;padding-left:4px;padding-right:13px}
+ .sheet .select:after{right:6px}
+}
+/* Let an eleven-item game selection fit common in-app phone heights. */
+@media (max-width:760px) and (orientation:portrait) and (max-height:747px){
+ [data-section=form] #layout.sheet #tree{padding-block:7px}
+ [data-section=form] .sheet #tree .side-item{min-height:clamp(35px,5.45dvh,40px)}
+ [data-section=form] .sheet .toolbar{padding-block:1px}
+ [data-section=form] .sheet{--minrow:39px}
+ [data-section=form] .sheet #list .flag,[data-section=form] .sheet #list .body{min-height:38px;height:auto}
+}
+/* In a classroom the same filters occupy the space beside the search field. */
+[data-section=book] .exp-head h2{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.topShelf{display:flex;align-items:center;gap:12px;margin-right:auto;flex:1;min-width:0}
+.topShelf .selects{display:flex;gap:12px;min-width:0;font-size:0}
+.topShelf .selects label{min-width:0;flex:1 0 auto}
+.topShelf .selects .select{margin:0}
+.topShelf .selects select{padding-block:0;min-height:44px}
+.topShelf .sem{padding:3px;margin:0;min-width:228px}
+.topShelf .sem button{min-height:36px;padding:0 8px;white-space:nowrap}
+.wide-sheet{--rim:var(--space)}
+.wide-sheet #content{overflow:hidden;min-height:0}
+.wide-sheet #list{display:flex;flex-direction:column;overflow:auto;scroll-behavior:auto}
+.wide-sheet #list .linkrow{flex:none;gap:clamp(8px,1.26vw,22px);min-height:calc(clamp(42px,5.46dvh,63px) + var(--extra-y,0px));padding:0;border-bottom:1px solid var(--line)}
+.wide-sheet #list .linkrow .body{padding-block:5px;align-self:stretch}
+.wide-sheet #list .linkrow .cta{padding:6px 13px;font-size:clamp(14px,1.07vw,18px)}
+.wide-sheet #list .linkrow .code{min-width:3em;font-size:clamp(14px,1.05vw,17px)}
+.wide-sheet #list .linkrow .sync{min-width:5em;text-align:right;color:var(--dim)}
+.wide-sheet #list .linkrow .flag{height:38px;width:36px}
+.wide-sheet #tree{padding-block:clamp(12px,2.25dvh,30px)}
+.wide-sheet #tree .side-title{margin-bottom:6px}
+.wide-sheet #tree .side-title.space{margin-top:clamp(7px,2dvh,22px)}
+.wide-sheet #tree .node{padding-block:clamp(4px,calc(3.35dvh - 17px),13px)}
+.wide-sheet #tree .side-item{padding-block:clamp(6px,calc(3.5dvh - 16px),16px);margin:3px 0}
+.wide-sheet .toolbar{min-height:0;padding-block:clamp(6px,1dvh,14px)}
+.wide-sheet .booknote{padding-block:6px}
+.wide-sheet .pager .page-select:focus-within{outline:2px solid var(--accent)}
+@media(min-width:761px) and (min-height:521px) and (min-aspect-ratio:4/5){
+ .browsing .explorer:has(.wide-sheet){bottom:clamp(12px,2.5vh,36px)}
+ .browsing .explorer:has(.wide-sheet) .exp-head{height:clamp(64px,9.4vh,118px)}
+}
+@media(max-width:1140px){
+ .topShelf,.topShelf .selects{gap:8px}
+ .topShelf .sem{min-width:144px}
+ .topShelf .selects select{padding-inline:9px 24px;font-size:14px}
+ .topShelf .selects .select:after{right:10px}
+ .topShelf .sem button{font-size:14px;padding-inline:7px}
+ .browsing [data-key=level]{min-width:0}
+ [data-section=book] .exp-head{gap:10px}
+ [data-section=book] .exp-head #innerSearch{padding-left:10px;min-width:158px;width:auto;flex:0 1 290px}
+ [data-section=book] .exp-head #innerSearch>i{display:none}
+ .wide-sheet #list .linkrow .sync{display:none}
+}
+@media(max-width:940px){
+ .topShelf .sem{min-width:98px}
+ .topShelf .sem button{padding-inline:6px}
+ [data-section=book] .exp-head .round{display:none}
+ .wide-sheet #list .linkrow .cta .extra{display:none}
+ .wide-sheet #list .linkrow .cta{padding-inline:8px}
+}
+@media(max-height:705px) and (min-width:761px){
+ .wide-sheet #tree .node{font-size:14px;line-height:1.34}
+ .wide-sheet #tree .side-item{font-size:15px;padding-block:5px;line-height:1.3}
+ .wide-sheet #tree .side-title{font-size:13px}
+ .wide-sheet #tree .side-title.space{margin-top:7px}
+ .wide-sheet #tree{padding-block:9px}
 }
 
 </style>
@@ -867,15 +1086,8 @@ body:not(.paused) .swiper span:nth-child(2){animation-delay:-5s}
     <div class="counter-track" aria-hidden="true"><b id="sceneCount">01</b><span class="scene-line"><i id="progress"></i></span><span>12</span></div>
     <div class="hint-line" aria-hidden="true">
       <span class="mouse-mark"><i></i></span>
-      <svg class="ico swipe-mark" viewBox="0 0 24 24"><path d="m8 7 4-4 4 4m-8 10 4 4 4-4M12 4v16"/></svg>
-      <span class="roller">滚动换景</span><span class="swiper"><span>上下轻扫换景</span><span id="touchAction">左右拖动观察</span></span><span id="gesture"></span>
-    </div>
-    <div class="tilt-bar">
-      <button id="tilt" aria-label="开启体感视角" aria-pressed="false">
-       <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2" transform="rotate(23 12 12)"/><path d="m9.4 17.1 1.1.46M3 10a9.5 9.5 0 0 1 4-6M21 14a9.5 9.5 0 0 1-4 6"/></svg>
-       <span>开启体感</span>
-      </button>
-      <button id="zero" hidden title="校准视角" aria-label="以当前角度为正面"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="1.7"/><path d="M12 2v4m0 12v4m-10-10h4m12 0h4"/></svg></button>
+      <svg aria-hidden="true" class="ico swipe-mark" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M2 12h20"/></svg>
+      <span class="roller">滚动换景</span><span class="swiper">左右滑动换景</span><span id="gesture"></span>
     </div>
   </div>
   <footer><span>面向每一个好奇的孩子</span><strong>永久开放，免费探索</strong></footer>
@@ -885,7 +1097,7 @@ body:not(.paused) .swiper span:nth-child(2){animation-delay:-5s}
     <form class="search secondary" id="innerSearch" role="search"><i data-i="search"></i><input type="search" maxlength="80" id="refine" autocomplete="off" placeholder="搜索课件或教材目录" aria-label="搜索全部课件"><button class="primary">搜索</button></form>
     <button class="round" data-go="home" aria-label="关闭，返回首页"><i data-i="close"></i></button>
   </div>
-  <div id="layout"><aside id="tree"></aside><section id="content"></section></div>
+  <div id="layout" tabindex="-1"><aside id="tree"></aside><section id="content"></section></div>
 </main>
 <dialog id="detail" aria-labelledby="detailTitle"></dialog>
 <div role="status" id="toast"></div>
@@ -984,7 +1196,6 @@ function changeScene(index){
    $('#wonderText').textContent=questions[id];
    $('#sceneCount').textContent=String(sceneIndex+1).padStart(2,'0');
    $('#gesture').textContent=exploreHints[id]||'拖动观察';
-   $('#touchAction').textContent=exploreHints[id]||'左右拖动观察';
    document.body.classList.remove('swapping')
  };
  if(initial||paused)apply();
@@ -1015,7 +1226,7 @@ function automatic(){
 }
 let inSwipe=false, touchX=0,touchY=0,touchTime=0,lastWheel=-2000,acc=0,wheelAt=0,blockedClick=0;
 function acceptsScene(e){
- return onStage()&&!e.target.closest('input,select,textarea,dialog,nav,#mainSearch,#explorer,.tilt-bar,.actions,.brand,.ai-lab')
+ return onStage()&&!e.target.closest('input,select,textarea,dialog,nav,#mainSearch,#explorer,.actions,.brand,.ai-lab')
 }
 function stepScene(delta){
  if(onStage())changeScene(sceneIndex+delta)
@@ -1036,9 +1247,11 @@ window.addEventListener('touchstart',e=>{
 },{passive:true});
 window.addEventListener('touchend',e=>{
  if(!inSwipe)return;inSwipe=false;
- const p=e.changedTouches[0],dy=touchY-p.clientY;
- if(performance.now()-touchTime<510&&Math.abs(dy)>49&&Math.abs(dy)>Math.abs(touchX-p.clientX)*1.55){
-   blockedClick=performance.now()+360;stepScene(Math.sign(dy))
+ const p=e.changedTouches[0],dx=touchX-p.clientX,dy=touchY-p.clientY;
+ const elapsed=performance.now()-touchTime;
+ const threshold=Math.max(36,Math.min(64,window.innerWidth*.12));
+ if(elapsed<530&&Math.abs(dx)>=threshold&&Math.abs(dx)>Math.abs(dy)*1.34){
+   blockedClick=performance.now()+360;stepScene(Math.sign(dx))
  }
 },{passive:true});
 window.addEventListener('touchcancel',()=>inSwipe=false,{passive:true});
@@ -1116,8 +1329,81 @@ function find(q,onlyEdition='',grade=''){
  }
  return out.sort((a,b)=>b.score-a.score)
 }
-let ui={mode:'home',edition:'',grade:'',act:'',domain:0,topic:'声音',unit:library.findIndex(u=>u.book==='四年级上册'&&unitTitle(u)==='声音'),form:'g',q:'',limit:24};
+let ui={mode:'home',edition:'',grade:'',act:'',domain:0,topic:'声音',unit:library.findIndex(u=>u.edition==='教科版'&&u.book==='一年级上册'&&u.unit.startsWith('第一单元')),form:'g',q:'',limit:24};
 const md=$('#detail');
+// Compact screens use fixed filters and pages of whole, measured rows.
+const pocket=matchMedia('(max-width:760px), (max-aspect-ratio:4/5), (max-height:520px) and (orientation:landscape)');
+let sheets=[], currentSheet=0;
+function syncHeader(){
+ const shelf=pocket.matches&&ui.mode!=='home',form=$('#innerSearch');
+ const doc=shelf?$('header'):$('.exp-head');
+ if(form.parentNode!==doc)doc.insertBefore(form,shelf?$('header .actions'):$('.exp-head .round'));
+ $('#refine').placeholder=shelf?'搜索课件':'搜索课件或教材目录';
+ const send=form.querySelector('button');
+ send.setAttribute('aria-label','搜索');
+ send.innerHTML=shelf?icon('search'):'搜索'
+}
+function sheetFor(i){
+ const n=sheets.findIndex(([start,end])=>start<=i&&i<end);
+ return n<0?0:n
+}
+function turnSheet(n){
+ if(!sheets[n])return;
+ const [first,last,room]=sheets[n],rows=$$('#list > .linkrow');
+ currentSheet=n;ui.anchor=first;
+ rows.forEach((el,i)=>el.hidden=i<first||i>=last);
+ const list=$('#list');
+ list.style.setProperty('--extra-y',Math.min(ui.mode==='book'?26:16,Math.max(0,Math.floor(room/(last-first))))+'px');
+ list.scrollTop=0;
+ const page=$('.pager');
+ if(page){
+  page.querySelector('[data-paging="-1"]').disabled=n===0;
+  page.querySelector('[data-paging="1"]').disabled=n===sheets.length-1;
+  page.querySelector('select').value=String(n);
+  page.querySelector('output').textContent=(n+1)+' / '+sheets.length;
+ }
+ if(history.state?.anchor!==first)history.replaceState(ui,'');
+}
+function fitSheet(anchor){
+ const list=$('#list'),rows=$$('#list > .linkrow'),content=$('#content');
+ if(!list||!$('#layout.sheet')||ui.mode==='home')return;
+ sheets=[];currentSheet=0;
+ content.querySelector('.pager')?.remove();
+ if(!rows.length)return;
+ rows.forEach(el=>el.hidden=false);
+ list.style.setProperty('--extra-y','0px');
+ const heights=rows.map(row=>row.getBoundingClientRect().height);
+ let space=list.getBoundingClientRect().height-.5;
+ if(space<=1)return;
+ if(heights.reduce((n,v)=>n+v,0)>space){
+   list.insertAdjacentHTML('afterend','<div class="pager" role="group" aria-label="资源分页"><button data-paging="-1" aria-label="上一页">'+icon('prev')+'上一页</button><label class="page-select"><output aria-live="polite"></output><select data-key="page" aria-label="跳转页码"></select></label><button data-paging="1" aria-label="下一页">下一页'+icon('next')+'</button></div>');
+   space=list.getBoundingClientRect().height-.5
+ }
+ let first=0,used=0;
+ heights.forEach((v,i)=>{
+   if(i>first&&used+v>space){sheets.push([first,i,space-used]);first=i;used=0}
+   used+=v
+ });
+ sheets.push([first,rows.length,space-used]);
+ const jump=content.querySelector('[data-key=page]');
+ if(jump)jump.innerHTML=sheets.map(([a,b],i)=>'<option value="'+i+'">第 '+(i+1)+' 页 · '+(a+1)+'–'+b+'</option>').join('');
+ turnSheet(sheetFor(anchor))
+}
+let fitTask;
+function updateSheet(){
+ cancelAnimationFrame(fitTask);
+ fitTask=requestAnimationFrame(()=>{if(ui.mode!=='home')fitSheet(ui.anchor||0)})
+}
+function adaptLayout(){
+ if(ui.mode==='home')return;
+ render(true)
+}
+if(pocket.addEventListener)pocket.addEventListener('change',adaptLayout);
+else pocket.addListener(adaptLayout);
+window.addEventListener('resize',updateSheet);
+if(window.ResizeObserver)new ResizeObserver(updateSheet).observe($('#content'));
+document.fonts?.ready.then(updateSheet);
+
 const choices=(k,values,v,label,def='')=>'<span class="select"><select aria-label="'+label+'" data-key="'+k+'">'+(def?'<option value="">'+def+'</option>':'')+values.map(x=>{
  let [a,b]=Array.isArray(x)?x:[x,x];return '<option value="'+a+'"'+(v===a?' selected':'')+'>'+b+'</option>'
 }).join('')+'</select></span>';
@@ -1128,7 +1414,11 @@ const heading=(h,n,filter='')=>'<div class="toolbar"><div class="row"><h3>'+h+'<
 const bookmark=r=>'<button class="flag'+(fav.has(r.id)?' picked':'')+'" data-save="'+r.id+'" aria-label="'+(fav.has(r.id)?'取消收藏':'收藏')+esc(r.title)+'" aria-pressed="'+fav.has(r.id)+'">'+icon('bookmark')+'</button>';
 const goLink=(r,big=false)=>'<a class="'+(big?'primary':'cta')+'" href="'+esc(origin+encodeURI(r.path))+'" rel="noopener noreferrer" target="_blank" aria-label="打开'+esc(r.title)+'">'+icon('play')+'<span>打开'+(big?'':'<span class="extra">')+(r.kind==='tool'?'工具':'课件')+(big?'':'</span>')+'</span></a>';
 const label=(r,m)=>'<div class="meta"><span>'+edLabel(m.edition)+' · '+m.short+' '+m.code+'</span><span>'+r.acts.map(k=>forms[k]).join(' / ')+'</span>'+(m.edition!=='教科版'?'<span>关联推荐</span>':'')+(r.small?'<span>辅助活动</span>':'')+'</div>';
-function itemRow(r,m=r.main){
+function itemRow(r,m=r.main,short=false){
+ if(short){
+   const code=ui.mode==='book'?(r.kind==='tool'?'工具':'复习'):m.short;
+   return '<article class="linkrow"><span class="code">'+esc(code)+'</span><button class="body" data-detail="'+r.id+'"><span class="title">'+esc(r.title)+'</span></button><span class="sync">'+(ui.mode==='form'?r.topics[0]:forms[r.acts[0]])+'</span>'+bookmark(r)+goLink(r)+'</article>'
+ }
  return '<article class="linkrow"><button class="body" data-detail="'+r.id+'"><span class="title">'+esc(r.title)+'</span>'+label(r,m)+'<span class="desc">'+(m.edition!=='教科版'?'《'+esc(m.title)+'》 · ':'')+esc(r.text)+'</span></button>'+bookmark(r)+goLink(r)+'</article>'
 }
 function empty(title,text,k='search',action=''){
@@ -1144,16 +1434,16 @@ function navigate(mode,opts={},push=true){
  if(push&&(mode!==history.state?.mode||mode==='search'&&history.state?.q!==ui.q))history.pushState(ui,'',location.pathname+location.search+(mode==='home'?'':'#'+mode));
  $('#refine').value=ui.q;
  if(mode==='home')$('#query').value='';
- document.body.classList.toggle('browsing',mode!=='home');$('#home').hidden=mode!=='home';$('#explorer').hidden=mode==='home';
+ document.body.dataset.section=mode;document.body.classList.toggle('browsing',mode!=='home');$('#home').hidden=mode!=='home';$('#explorer').hidden=mode==='home';
  $$('header [data-go]').forEach(e=>{e.removeAttribute('aria-current');if(e.dataset.go===mode&&!e.classList.contains('brand'))e.setAttribute('aria-current','page')});
  window.dispatchEvent(new Event('motionchange'));
  if(mode!=='home'){
-   $('#expTitle').textContent=pages[mode];render();$('#expTitle').focus({preventScroll:true});
- }else {history.replaceState(ui,'')}
+   $('#expTitle').textContent=pages[mode];ui.anchor=opts.anchor||0;render(true);if(pocket.matches)$('#layout').focus({preventScroll:true});else $('#expTitle').focus({preventScroll:true});
+ }else {syncHeader();history.replaceState(ui,'')}
 }
 function selectBook(ed,grade,term){
  const group=library.filter(b=>b.edition===ed);
- const target=group.find(b=>b.book===grade+term+'册')||group.find(b=>b.book.startsWith(grade))||group.find(b=>b.book[3]===term&&b.book[0]==='五')||group[0];
+ const target=group.find(b=>b.book===grade+term+'册')||group.find(b=>b.book.startsWith(grade))||group.filter(b=>b.book[3]===term).at(-1)||group[0];
  ui.unit=target.index;ui.limit=24;render();$('#tree').scrollTop=0
 }
 function directory(){
@@ -1164,16 +1454,29 @@ function directory(){
  const term=u.book[3];
  const source=u.source?'<a href="'+esc(u.source)+'" target="_blank" rel="noreferrer">目录来源 ↗</a>':'';
  const region=u.edition==='沪科版（五四制）'?'<a href="https://www.sh-genius.cn/" target="_blank" rel="noreferrer">上海平台 ↗</a>':u.edition==='粤教科技版'?'<a href="https://gdtextbook.com/" target="_blank" rel="noreferrer">广东平台 ↗</a>':u.edition==='苏教版'&&term==='下'&&'一二三'.includes(u.book[0])?'<a href="https://www.winshareyj.com/winshare-web-cscfront/dzjc/front/list?bookEditionCode=edition_sjbynjqd&amp;phaseCode=period_small&amp;subjectCode=subject_kexue" target="_blank" rel="noreferrer">文轩教材 ↗</a>':'';
- $('#tree').innerHTML='<div class="selects"><label>教材版本'+choices('series',edOptions,u.edition,'教材版本')+'</label><label>年级'+choices('level',books,u.book.slice(0,3),'年级')+'</label></div><div class="sem" role="group" aria-label="学期">'+btn('term','上','秋季 · 上册',term==='上','semester')+btn('term','下','春季 · 下册',term==='下','semester')+'</div><div class="side-title">单元目录</div><div class="tabs">'+units.map(a=>btn('unit',a.index,(a.unit.includes(' ')?'<small>'+a.unit.split(' ')[0]+'</small>':'')+esc(unitTitle(a)),a===u)).join('')+'</div>';
- $('#content').innerHTML=heading(esc(unitTitle(u)),u.items.length+' 项','<span class="mini">'+edLabel(u.edition)+' · '+u.book+'</span>');
- $('#list').insertAdjacentHTML('beforebegin','<div class="booknote"><span>'+esc(u.note||'教材目录')+'</span><div>'+source+region+'<a href="https://basic.smartedu.cn/tchMaterial" target="_blank" rel="noreferrer" title="登录国家智慧教育平台，选择小学、科学，再选择所需版本和年级">查找电子教材 ↗</a></div></div>');
+ const termText=side=>(pocket.matches||window.innerWidth<1040)?side+'册':(side==='上'?'秋季 · 上册':'春季 · 下册');
+ const editionsHere=choices('series',edOptions,u.edition,'教材版本');
+ const shortEd={'青岛版':'青岛版·六三','青岛版（五四制）':'青岛版·五四','沪科版（五四制）':'沪科技·五四'}[u.edition]||edLabel(u.edition);
+ const series=pocket.matches?'<div class="ed-picker"><span aria-hidden="true">'+shortEd+'</span>'+editionsHere+'</div>':editionsHere;
+ const switches='<div class="selects"><label>教材版本'+series+'</label><label>年级'+choices('level',books,u.book.slice(0,3),'年级')+'</label></div><div class="sem" role="group" aria-label="学期">'+btn('term','上',termText('上'),term==='上','semester')+btn('term','下',termText('下'),term==='下','semester')+'</div>';
+ const steps=units.indexOf(u);
+ let picker='<div class="side-title">单元目录</div><div class="tabs">'+units.map(a=>btn('unit',a.index,(a.unit.includes(' ')?'<small>'+a.unit.split(' ')[0]+'</small>':'')+esc(unitTitle(a)),a===u)).join('')+'</div>';
+ if(pocket.matches&&(units.length>2||units.some(a=>a.unit.length>11))){
+   picker='<div class="unit-picker"><button data-unit-step="-1" aria-label="上一单元" '+(!steps?'disabled':'')+'>'+icon('prev')+'</button>'+
+    '<div class="unit-name"><span aria-hidden="true">'+esc(u.unit)+'</span>'+choices('unit',units.map(a=>[String(a.index),a.unit]),String(ui.unit),'选择单元')+'</div>'+
+    '<button data-unit-step="1" aria-label="下一单元" '+(steps===units.length-1?'disabled':'')+'>'+icon('next')+'</button></div>'
+ }
+ $('#tree').innerHTML=(pocket.matches?switches:'')+picker;
+ if(!pocket.matches)$('#innerSearch').insertAdjacentHTML('beforebegin','<div class="topShelf">'+switches+'</div>');
+ const material='<a href="https://basic.smartedu.cn/tchMaterial" target="_blank" rel="noreferrer" title="登录国家智慧教育平台，选择小学、科学，再选择所需版本和年级">电子教材 ↗</a>';
+ const refs='<div class="booknote"><span>'+(pocket.matches?'共 '+u.items.length+' 课'+(u.extra.length?' · '+u.extra.length+' 项拓展':''):esc(u.note||'教材目录'))+'</span><div>'+source+region+material+'</div></div>';
+ $('#content').innerHTML=(pocket.matches?'':refs)+'<div id="list"></div>'+(pocket.matches?refs:'');
  $('#list').innerHTML=u.items.map((x,i)=>{
   let r=byId(x.ids[0]),code=lessonCode(u,i);
-  let text=isJ?r?.text:x.ids.length===1&&x.title===r?.title?r.text:'可借用　'+x.ids.map(k=>byId(k).title).join('、');
   if(!r)return '<article class="linkrow bookline empty"><span class="code">'+code+'</span><div class="body"><div class="title">'+esc(x.title)+'</div></div><span class="no-match">暂未匹配</span></article>';
   const normal=isJ&&x.ids.length===1;
-  return '<article class="linkrow bookline"><span class="code">'+code+'</span><button class="body" data-lesson="'+i+'"><span class="title">'+esc(x.title)+'</span><span class="desc">'+esc(text)+'</span></button>'+(normal?'<span class="sync">'+(r.small?'辅助活动':forms[r.acts[0]])+'</span>'+bookmark(r)+goLink(r):'<button class="cta" data-lesson="'+i+'">查看 '+x.ids.length+' 份</button>')+'</article>'
- }).join('')+(u.extra.length?'<div class="tools-label">单元工具与复习</div>'+u.extra.map(id=>itemRow(byId(id))).join(''):'')
+  return '<article class="linkrow bookline"><span class="code">'+code+'</span><button class="body" data-lesson="'+i+'"><span class="title">'+esc(x.title)+'</span></button>'+(normal?'<span class="sync">'+(r.small?'辅助活动':forms[r.acts[0]])+'</span>'+bookmark(r)+goLink(r):'<button class="cta" data-lesson="'+i+'">查看 '+x.ids.length+' 份</button>')+'</article>'
+ }).join('')+(u.extra.length?u.extra.map(id=>itemRow(byId(id),undefined,true)).join(''):'')
 }
 function hits(){
  const keys=words(ui.q);
@@ -1183,7 +1486,14 @@ function dirRow(m){
  return '<article class="linkrow"><button class="body" data-jump="'+m.ui+'" data-idx="'+m.idx+'"><span class="title">'+esc(m.title)+'</span><span class="desc">'+edLabel(m.u.edition)+' · '+m.u.book+' · '+esc(m.u.unit)+' · '+lessonCode(m.u,m.idx)+'</span></button><button class="cta" data-jump="'+m.ui+'" data-idx="'+m.idx+'">'+(m.count?m.count+' 份可用':'查看目录')+icon('next')+'</button></article>'
 }
 function render(keep=false){
+ if(!keep)ui.anchor=0;
  history.replaceState(ui,'');
+ syncHeader();
+ const pocketList=['topic','form','book'].includes(ui.mode);
+ $('#layout').classList.toggle('sheet',pocketList);
+ $('#layout').classList.toggle('wide-sheet',pocketList&&!pocket.matches);
+ $('.topShelf')?.remove();
+ $('#layout').setAttribute('aria-label',pages[ui.mode]);
  const mode=ui.mode,tree=$('#tree'),was=tree.scrollTop,scroll=$('#list')?.scrollTop||0;
  $('#layout').classList.toggle('full',['search','saved'].includes(mode));
  tree.innerHTML='';
@@ -1192,7 +1502,12 @@ function render(keep=false){
   let list=[],title='',options='',hint='',byBook=false;
   if(mode==='topic'){
    let path=topics[ui.domain];
-   tree.innerHTML='<div class="side-title">科学领域</div><div class="tabs">'+topics.map(([n],i)=>btn('domain',i,icon('d'+i)+n,ui.domain===i)).join('')+'</div><div class="side-title space">细分主题</div><div class="nodes">'+path.slice(1).map(n=>btn('topic',n,n+'<span class="num">'+resources.filter(r=>r.topics.includes(n)).length+'</span>',ui.topic===n,'node')).join('')+'</div>';
+   tree.innerHTML='<div class="side-title">科学领域</div><div class="tabs">'+topics.map(([n],i)=>btn('domain',i,icon('d'+i)+'<span>'+(pocket.matches&&i===2?'地球与宇宙':n)+'</span>',ui.domain===i)).join('')+'</div><div class="side-title space">细分主题</div><div class="nodes">'+path.slice(1).map(n=>btn('topic',n,n+'<span class="num">'+resources.filter(r=>r.topics.includes(n)).length+'</span>',ui.topic===n,'node')).join('')+'</div>';
+   if(pocket.matches){
+    const nodes=tree.querySelector('.nodes');
+    nodes.classList.toggle('seven',path.length===8);
+    nodes.insertAdjacentHTML('afterend','<div class="small-nodes">'+choices('topic',path.slice(1),ui.topic,'细分主题')+'</div>')
+   }
    title=ui.topic;options=filters('grade')+filters('act');
   }
   if(mode==='form'){
@@ -1212,13 +1527,14 @@ function render(keep=false){
    title=temporary?'临时收藏':'已收藏';list=[...fav].reverse().map(id=>({r:byId(id)}));
    hint='<div class="storage-note">'+icon('bookmark')+'<span>'+(temporary?'浏览器未允许保存，新改动仅在本次打开时有效。':location.protocol==='file:'?'离线文件的收藏仅限当前浏览器，换文件后可能看不到。':'收藏保存在当前浏览器。共用浏览器的人也能看到，换设备不会同步。')+'</span></div>'
   }
-  $('#content').innerHTML=heading(title,list.length+(byBook?' 条课时':' 份资源'),options);if(hint)$('#list').insertAdjacentHTML('beforebegin',hint);
+  $('#content').innerHTML=heading(pocketList&&pocket.matches?'':title,list.length+(byBook?' 条课时':' 份资源'),options);if(hint)$('#list').insertAdjacentHTML('beforebegin',hint);
   let nores=mode==='saved'?empty('还没有收藏','点一下喜欢的内容旁的书签，就能在这里找到它。','bookmark','<button data-go="topic" class="primary">按主题探索</button>'):empty('没有匹配的课件','试试更短的关键词，或放宽筛选条件。','search','<button class="cta" data-reset>清除筛选</button><button class="cta" data-go="book">查教材目录</button>');
-  $('#list').innerHTML=list.length?list.slice(0,ui.limit).map(byBook?dirRow:({r,best})=>itemRow(r,best)).join('')+(list.length>ui.limit?'<button class="more" data-more>查看更多（还剩 '+(list.length-ui.limit)+' 条）</button>':''):byBook?empty('没有匹配的教材课时','试试其他关键词或教材版本。','book','<button class="cta" data-go="book">浏览教材</button>'):nores
+  $('#list').innerHTML=list.length?list.slice(0,pocketList?list.length:ui.limit).map(byBook?dirRow:({r,best})=>itemRow(r,best,pocketList)).join('')+(!pocketList&&list.length>ui.limit?'<button class="more" data-more>查看更多（还剩 '+(list.length-ui.limit)+' 条）</button>':''):byBook?empty('没有匹配的教材课时','试试其他关键词或教材版本。','book','<button class="cta" data-go="book">浏览教材</button>'):nores
  }
+ if(pocketList)fitSheet(ui.anchor||0);
  tree.scrollTop=was;
  $$('.tabs .active,.nodes .active').forEach(el=>{let p=el.parentNode;if(p.scrollWidth>p.clientWidth)p.scrollLeft=el.offsetLeft-p.offsetLeft-p.clientWidth/2+el.clientWidth/2});
- if(keep)$('#list').scrollTop=scroll;
+ if(keep&&!pocketList)$('#list').scrollTop=scroll;
  else $('#layout').scrollTop=0;
 }
 
@@ -1343,6 +1659,8 @@ $('#refine').addEventListener('search',e=>{if(!e.target.value&&ui.mode==='search
 document.addEventListener('change',e=>{
  const k=e.target.dataset.key,v=e.target.value;
  if(!k)return;
+ if(k==='page'){turnSheet(+v);return}
+ if(k==='unit'){ui.unit=+v;render();return}
  if(k==='series'||k==='level'){
    const now=library[ui.unit];
    selectBook(k==='series'?v:now.edition,k==='level'?v:now.book.slice(0,3),now.book[3]);return
@@ -1357,6 +1675,12 @@ document.addEventListener('click',e=>{
  const d=el.dataset;
  if('dismiss'in d){md.close();return}
  if(d.go){navigate(d.go);return}
+ if(d.paging!=null){turnSheet(currentSheet+Number(d.paging));return}
+ if(d.unitStep!=null){
+   const u=library[ui.unit],units=library.filter(a=>a.edition===u.edition&&a.book===u.book);
+   const next=units[units.indexOf(u)+Number(d.unitStep)];
+   if(next){ui.unit=next.index;render()}return
+ }
  if(d.term){const u=library[ui.unit];selectBook(u.edition,u.book.slice(0,3),d.term);return}
  if(d.view){ui.view=d.view;ui.limit=24;ui.act='';render();return}
  if(d.lab!=null){classifier();return}
@@ -1369,8 +1693,9 @@ document.addEventListener('click',e=>{
     navigate('book',{unit:+d.jump});
     if(+d.idx>=0){
      let line=$$('.bookline')[+d.idx];
-     if(line){line.scrollIntoView({block:'nearest'});line.animate([{background:'rgba(var(--tone),.25)'},{background:'transparent'}],{duration:1800})}
-    }return
+     if(line){if(line.hidden)turnSheet(sheetFor(+d.idx));line.scrollIntoView({block:'nearest'});line.animate([{background:'rgba(var(--tone),.25)'},{background:'transparent'}],{duration:1800})}
+    }else if(pocket.matches&&sheets.length>1)turnSheet(sheets.length-1);
+    return
  }
  if('more'in d){ui.limit+=24;render(true);return}
  if('reset'in d){navigate(ui.mode);return}
@@ -1562,100 +1887,16 @@ function size(){
  positionScene();resolution()
 }
 size();
-// The camera receives *relative* inclination. Nothing is stored or sent.
-const tiltButton=$('#tilt'),zeroButton=$('#zero');
-const camera={x:0,y:0,roll:0,tiltX:0,tiltY:0,bank:0,px:0,py:0,dx:0,dy:0,hold:0,id:null};
-let sense='off',waiting=0,epoch=0,originAxes=null,tracking=false;
+// Drag to orbit. Quick horizontal strokes select a scene on release.
+const camera={x:0,y:0,roll:0,px:0,py:0,dx:0,dy:0,hold:0,id:null};
 const bound=(v,n=1)=>max(-n,min(n,v));
-const radians=pi/180;
-const orientationAngle=()=>Number(window.screen?.orientation?.angle??window.orientation??0)*radians;
-function sensorUI(mode){
- sense=mode;
- const live=mode==='live',pending=mode==='starting';
- tiltButton.setAttribute('aria-pressed',String(live));
- tiltButton.setAttribute('aria-label',live?'关闭体感视角':pending?'取消连接':'开启体感视角');
- tiltButton.classList.toggle('pending',pending);
- tiltButton.querySelector('span').textContent=live?'体感已开':pending?'连接中…':'开启体感';
- zeroButton.hidden=!live
+function releaseCamera(){
+ camera.id=null;camera.dx=camera.dy=camera.px=camera.py=0;camera.hold=0
 }
-function resetBaseline(){
- originAxes=null;camera.tiltX=camera.tiltY=camera.bank=0
-}
-function align(){
- resetBaseline();camera.dx=camera.dy=camera.px=camera.py=0;camera.hold=0;
- if(paused)wake()
-}
-function unplug(){
- clearTimeout(waiting);tracking=false;
- window.removeEventListener('deviceorientation',orientation);
- resetBaseline()
-}
-function off(reason){
- epoch++;unplug();sensorUI('off');if(reason)notice(reason,3200);
- if(paused)wake()
-}
-function watchOrientation(){
- if(tracking||sense==='off'||document.hidden||ui.mode!=='home'||md.open)return;
- tracking=true;
- window.addEventListener('deviceorientation',orientation,{passive:true});
- waiting=setTimeout(()=>{if(tracking&&!originAxes)off('未收到方向数据，可直接拖动画面观察。')},3400)
-}
-function readAxes(alpha,beta,gamma){
- const a=alpha*radians,b=beta*radians,c=gamma*radians;
- const sa=sin(a),ca=cos(a),sb=sin(b),cb=cos(b),sg=sin(c),cg=cos(c);
- // Columns of Rz(alpha) Rx(beta) Ry(gamma) in the first phone pose.
- return [ca*cg-sa*sb*sg,sa*cg+ca*sb*sg,-cb*sg,-sa*cb,ca*cb,sb,
-         ca*sg+sa*sb*cg,sa*sg-ca*sb*cg,cb*cg]
-}
-function orientation(e){
- if(!tracking||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma)||document.hidden||md.open||ui.mode!=='home')return;
- const m=readAxes(e.alpha||0,e.beta,e.gamma);
- if(!originAxes){
-   originAxes=m;clearTimeout(waiting);
-   if(sense!=='live'){sensorUI('live');notice('轻轻倾斜手机，点准星可重新校准',2400)}
- }
- const o=originAxes;
- // Project the current viewing normal onto the initial screen plane.
- // This avoids jumping at 359°/0° and at vertical Euler-angle crossings.
- const x=o[0]*m[6]+o[1]*m[7]+o[2]*m[8],y=o[3]*m[6]+o[4]*m[7]+o[5]*m[8];
- const bank=o[3]*m[0]+o[4]*m[1]+o[5]*m[2];
- const a=orientationAngle(),u=cos(a),v=sin(a);
- const adapt=x=>Math.tanh(3.45*Math.sign(x)*max(0,abs(x)-.009));
- camera.tiltX=adapt(u*x-v*y);
- camera.tiltY=adapt(-u*y-v*x);
- camera.bank=adapt(bank);
- if(paused&&!frameId)frameId=requestAnimationFrame(tick)
-}
-tiltButton.onclick=async()=>{
- if(sense!=='off'){off('体感已关闭，可继续拖动观察');return}
- const api=window.DeviceOrientationEvent;
- if(!api||window.isSecureContext===false){
-   notice('此环境无法使用体感，请直接拖动观察。',3000);return
- }
- const attempt=++epoch;
- sensorUI('starting');
- try{
-   const grant=typeof api.requestPermission==='function'?await api.requestPermission():'granted';
-   if(attempt!==epoch)return;
-   if(grant!=='granted'){off('未授权体感，可直接拖动画面观察。');return}
-   align();watchOrientation()
- }catch(err){
-   if(attempt===epoch)off('当前浏览器无法开启体感，可直接拖动观察。')
- }
-};
-zeroButton.onclick=()=>{align();notice('已将当前角度设为正面',1400)};
-window.screen?.orientation?.addEventListener?.('change',align);
-window.addEventListener('orientationchange',align);
-function syncSensor(){
- if(document.hidden||ui.mode!=='home'||md.open){unplug();camera.id=null}
- else if(sense==='live'||sense==='starting')watchOrientation()
-}
-document.addEventListener('visibilitychange',syncSensor);
-window.addEventListener('motionchange',syncSensor);
-md.addEventListener('close',syncSensor);
-window.addEventListener('pausecamera',syncSensor);
-window.addEventListener('pagehide',unplug);
-window.addEventListener('pageshow',syncSensor);
+document.addEventListener('visibilitychange',releaseCamera);
+window.addEventListener('motionchange',releaseCamera);
+window.addEventListener('pausecamera',releaseCamera);
+window.addEventListener('pagehide',releaseCamera);
 function grabView(e){
  if(!onStage()||e.target!==hero||e.isPrimary===false||e.button>0)return;
  camera.id=e.pointerId;camera.ox=e.clientX;camera.oy=e.clientY;
@@ -1666,7 +1907,7 @@ function moveView(e){
  if(!onStage()||e.isPrimary===false)return;
  if(camera.id!=null&&e.pointerId===camera.id){
    const dx=e.clientX-camera.ox,dy=e.clientY-camera.oy;
-   if(camera.touch&&abs(dy)>1.55*abs(dx)&&performance.now()-camera.begin<480)return;
+   if(camera.touch&&abs(dx)>1.34*abs(dy)&&performance.now()-camera.begin<225)return;
    camera.dx=bound(dx/max(64,min(W*.32,unit*.4)),1.3);
    camera.dy=bound(dy/max(64,min(H*.25,unit*.34)),1.18);
    camera.hold=t+1.46;
@@ -1691,8 +1932,8 @@ const lens={};
 function aim(dt){
  const damp=1-Math.exp(-max(.01,dt)*9.6),c=camera;
  if(c.id===null&&t>c.hold){c.dx*=1-damp*.3;c.dy*=1-damp*.3}
- const tx=bound(c.tiltX+c.px+c.dx,1.28),ty=bound(c.tiltY+c.py+c.dy,1.14);
- c.x=mix(c.x,tx,damp);c.y=mix(c.y,ty,damp);c.roll=mix(c.roll,c.bank,damp);
+ const tx=bound(c.px+c.dx,1.28),ty=bound(c.py+c.dy,1.14);
+ c.x=mix(c.x,tx,damp);c.y=mix(c.y,ty,damp);
  const flat=name==='vol',deep=name==='snow'||name==='gear'||name==='galaxy';
  const yaw=(flat?.208:deep?.57:.432)*c.x, pitch=(flat?.125:deep?.46:.32)*c.y;
  const roll=(flat?.026:.112)*(c.roll+.37*c.x);
@@ -1703,7 +1944,7 @@ function aim(dt){
  lens.zx=-d*b;lens.zy=-e;lens.zz=d*a;
  lens.dx=c.x*(flat?.007:.029);lens.dy=c.y*(flat?.006:.024);
  lens.f=flat?.10:name==='saturn'?.108:.32;
- lens.moving=abs(tx-c.x)+abs(ty-c.y)+abs(c.bank-c.roll)>.005;
+ lens.moving=abs(tx-c.x)+abs(ty-c.y)>.005;
 }
 function projectPoint(x,y,z){
  const p=lens,k=unit/(1-p.f*(x*p.zx+y*p.zy+z*(p.zz-.84)));
@@ -3427,7 +3668,7 @@ window.addEventListener('pointerdown',e=>direct(e,true),{passive:true});
 window.addEventListener('pointerup',finished,{passive:true});
 window.addEventListener('pointercancel',finished,{passive:true});
 window.addEventListener('blur',()=>{finished();inSwipe=false});
-document.addEventListener('pointerleave',()=>{finished();inSwipe=false});
+document.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'){finished();inSwipe=false}});
 function createMote(x,y,kind){
  if(motes.length>=140)motes.shift();
  const a=digit(),b=digit(),c=digit(),q=digit();
